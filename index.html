@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kiran | My Profile</title>
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Verdana",Geneva,sans-serif;background:#eef2f7;color:#1c2733;display:flex;min-height:100vh}
+aside{width:220px;background:#1e3a5f;color:#fff;padding:1.5rem 1rem;text-align:center;flex-shrink:0}
+.pic{width:90px;height:90px;border-radius:50%;background:#ef6c57;margin:0 auto .8rem;display:flex;align-items:center;justify-content:center;font-size:2.2rem;font-weight:bold}
+aside h1{font-size:1.15rem}
+aside small{color:#b8c7dc}
+.menu{list-style:none;margin-top:1.5rem}
+.menu a{display:block;color:#dbe6f5;text-decoration:none;padding:.6rem;border-radius:6px;margin-bottom:.3rem;font-size:.9rem}
+.menu a:hover,.menu a.active{background:#ef6c57;color:#fff}
+main{flex:1;padding:1.5rem}
+.view{display:none}
+.view.show{display:block}
+.card{background:#fff;border-radius:10px;padding:1.2rem;margin-bottom:1rem;box-shadow:0 1px 5px rgba(0,0,0,.1)}
+.card h2{color:#1e3a5f;font-size:1.1rem;margin-bottom:.6rem;border-bottom:2px solid #ef6c57;display:inline-block}
+.btn{background:#ef6c57;color:#fff;border:0;padding:.55rem 1.2rem;border-radius:6px;cursor:pointer;font-size:.95rem}
+.btn:hover{background:#d4503b}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.tag{display:inline-block;background:#e3ebf6;color:#1e3a5f;border-radius:4px;padding:.15rem .6rem;margin:.2rem .2rem .2rem 0;font-size:.85rem}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:.8rem}
+.tile{background:#fff;border-radius:10px;padding:.9rem;border-left:5px solid #1e3a5f;box-shadow:0 1px 5px rgba(0,0,0,.1)}
+.tile span{display:block;font-size:.75rem;color:#667;text-transform:uppercase}
+.tile b{font-size:1rem}
+@media(max-width:700px){body{flex-direction:column}aside{width:100%}.menu{display:flex;gap:.3rem;flex-wrap:wrap;justify-content:center}.grid2,.tiles{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<aside>
+  <div class="pic">K</div>
+  <h1>Kiran</h1>
+  <small>CSE Student</small>
+  <ul class="menu">
+    <li><a href="#home" class="active">Home</a></li>
+    <li><a href="#resume">Resume</a></li>
+    <li><a href="#biodata">Bio-data</a></li>
+  </ul>
+</aside>
+
+<main>
+  <!-- HOME -->
+  <div id="home" class="view show">
+    <div class="card">
+      <h2>Welcome</h2>
+      <p style="margin:.6rem 0">Hello! I am Kiran, a Computer Science Engineering student (5th Semester) who enjoys web development.</p>
+      <button class="btn" id="infoBtn">Know more about me</button>
+      <p id="infoText" style="display:none;margin-top:.8rem">I like solving problems, learning new technologies and building useful projects.</p>
+    </div>
+  </div>
+
+  <!-- RESUME -->
+  <div id="resume" class="view">
+    <div class="card"><h2>Kiran</h2>
+      <p>Computer Science Engineering Student &middot; <a href="mailto:kiran.cse@example.com">kiran.cse@example.com</a></p></div>
+    <div class="card"><h2>Objective</h2>
+      <p style="margin-top:.5rem">To work as a software developer in an organization where I can use my skills, learn continuously and contribute to meaningful projects.</p></div>
+    <div class="grid2">
+      <div class="card"><h2>Education</h2>
+        <ul style="margin:.5rem 0 0 1.1rem">
+          <li><b>B.E. in CSE</b>, Canara Engineering College (2023-2027)</li>
+          <li><b>Pre-University (Science)</b>, 2023</li>
+          <li><b>SSLC</b>, 2021</li>
+        </ul></div>
+      <div class="card"><h2>Skills</h2><div style="margin-top:.5rem">
+        <span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span><span class="tag">jQuery</span>
+        <span class="tag">PHP</span><span class="tag">MySQL</span><span class="tag">C</span><span class="tag">Java</span><span class="tag">Python</span></div></div>
+    </div>
+    <div class="grid2">
+      <div class="card"><h2>Projects</h2><p style="margin-top:.5rem">Mini Project &ndash; web application developed as part of the VTU curriculum.</p></div>
+      <div class="card"><h2>Languages</h2><p style="margin-top:.5rem">English, Kannada, Hindi</p></div>
+    </div>
+  </div>
+
+  <!-- BIO-DATA -->
+  <div id="biodata" class="view">
+    <div class="tiles">
+      <div class="tile"><span>Name</span><b>Kiran</b></div>
+      <div class="tile"><span>Father's Name</span><b>Suresh</b></div>
+      <div class="tile"><span>Date of Birth</span><b>25 July 2005</b></div>
+      <div class="tile"><span>Gender</span><b>Male</b></div>
+      <div class="tile"><span>Nationality</span><b>Indian</b></div>
+      <div class="tile"><span>Address</span><b>Udupi, Karnataka</b></div>
+      <div class="tile"><span>Languages</span><b>English, Kannada, Hindi</b></div>
+      <div class="tile"><span>Email</span><b>kiran.cse@example.com</b></div>
+    </div>
+  </div>
+</main>
+
+<script>
+$(function () {
+  // Show the section that matches the URL hash
+  function openView() {
+    var id = location.hash.replace('#', '') || 'home';
+    if (!$('#' + id).hasClass('view')) id = 'home';
+    $('.view').removeClass('show'); $('#' + id).addClass('show');
+    $('.menu a').removeClass('active').filter('[href="#' + id + '"]').addClass('active');
+  }
+  $(window).on('hashchange', openView); openView();
+
+  // Home page: reveal extra text
+  $('#infoBtn').click(function () { $('#infoText').slideToggle(); });
+});
+</script>
+</body>
+</html>
